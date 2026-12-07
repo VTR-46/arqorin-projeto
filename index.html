@@ -3,223 +3,209 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101217" />
+    <meta name="theme-color" content="#ffffff" />
     <title>Comparador de Ordenação</title>
+    <link rel="icon" href="favicon.png" />
     <link rel="stylesheet" href="style.css" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   </head>
   <body>
     <main>
-      <div class="workspace">
-        <aside class="panel configuration">
-          <div class="panel-heading">
-            <span class="section-number">01</span>
-            <h2>Configure o experimento</h2>
+      <header class="topbar">
+        <div class="brand">
+          <img src="logo.png" alt="BetterSort" class="logo" />
+          <div>
+            <h1>Comparador de Ordenação</h1>
+            <p>Escolha os algoritmos, defina os tamanhos e rode o teste.</p>
           </div>
-          <form id="experiment-form">
-            <fieldset>
-              <legend>Algoritmos</legend>
-              <label class="choice">
-                <input name="algorithm" type="checkbox" value="bubble" checked />
-                <span class="dot bubble"></span>Bubble Sort
-                <span class="complexity">O(n²)</span>
-              </label>
-              <label class="choice">
-                <input name="algorithm" type="checkbox" value="insertion" checked />
-                <span class="dot insertion"></span>Insertion Sort
-                <span class="complexity">O(n²)</span>
-              </label>
-              <label class="choice">
-                <input name="algorithm" type="checkbox" value="selection" checked />
-                <span class="dot selection"></span>Selection Sort
-                <span class="complexity">O(n²)</span>
-              </label>
-              <label class="choice">
-                <input name="algorithm" type="checkbox" value="shell" checked />
-                <span class="dot shell"></span>Shell Sort
-                <span class="complexity">O(n log² n)*</span>
-              </label>
-              <label class="choice">
-                <input name="algorithm" type="checkbox" value="heap" checked />
-                <span class="dot heap"></span>Heap Sort
-                <span class="complexity">O(n log n)</span>
-              </label>
-              <label class="choice">
-                <input name="algorithm" type="checkbox" value="quick" checked />
-                <span class="dot quick"></span>Quick Sort
-                <span class="complexity">O(n log n)*</span>
-              </label>
-              <label class="choice">
-                <input name="algorithm" type="checkbox" value="merge" checked />
-                <span class="dot merge"></span>Merge Sort
-                <span class="complexity">O(n log n)</span>
-              </label>
-              <p class="hint">* Caso médio. Quick Sort: Lomuto, último pivô.</p>
-            </fieldset>
+        </div>
+      </header>
 
-            <fieldset>
-              <legend>Tipos de entrada</legend>
-              <div class="type-grid">
-                <label>
-                  <input name="type" type="checkbox" value="random" checked />
-                  Aleatório
+      <div class="workspace">
+        <aside class="card sidebar">
+          <form id="experiment-form">
+            <div class="group">
+              <span class="group-title">Algoritmos</span>
+              <div class="chips">
+                <label class="chip">
+                  <input name="algorithm" type="checkbox" value="bubble" checked />
+                  <span>Bubble</span>
                 </label>
-                <label>
-                  <input name="type" type="checkbox" value="ascending" checked />
-                  Crescente
+                <label class="chip">
+                  <input name="algorithm" type="checkbox" value="insertion" checked />
+                  <span>Insertion</span>
                 </label>
-                <label>
-                  <input name="type" type="checkbox" value="descending" checked />
-                  Decrescente
+                <label class="chip">
+                  <input name="algorithm" type="checkbox" value="selection" checked />
+                  <span>Selection</span>
                 </label>
-                <label>
-                  <input name="type" type="checkbox" value="nearly" checked />
-                  Quase ordenado
+                <label class="chip">
+                  <input name="algorithm" type="checkbox" value="shell" checked />
+                  <span>Shell</span>
+                </label>
+                <label class="chip">
+                  <input name="algorithm" type="checkbox" value="heap" checked />
+                  <span>Heap</span>
+                </label>
+                <label class="chip">
+                  <input name="algorithm" type="checkbox" value="quick" checked />
+                  <span>Quick</span>
+                </label>
+                <label class="chip">
+                  <input name="algorithm" type="checkbox" value="merge" checked />
+                  <span>Merge</span>
                 </label>
               </div>
-            </fieldset>
+            </div>
 
-            <label class="label" for="txt-file">Arquivo de entrada (.txt opcional)</label>
-            <input id="txt-file" type="file" accept=".txt" />
-            <p id="file-status" class="hint">Nenhum arquivo carregado.</p>
+            <div class="group">
+              <span class="group-title">Cenários de entrada</span>
+              <div class="chips">
+                <label class="chip">
+                  <input name="type" type="checkbox" value="random" checked />
+                  <span>Aleatório</span>
+                </label>
+                <label class="chip">
+                  <input name="type" type="checkbox" value="ascending" checked />
+                  <span>Crescente</span>
+                </label>
+                <label class="chip">
+                  <input name="type" type="checkbox" value="descending" checked />
+                  <span>Decrescente</span>
+                </label>
+                <label class="chip">
+                  <input name="type" type="checkbox" value="nearly" checked />
+                  <span>Quase ordenado</span>
+                </label>
+              </div>
+            </div>
 
-            <label class="label" for="sizes">Tamanhos dos vetores</label>
-            <input id="sizes" value="1000, 2000, 4000, 8000" required />
-            <p class="hint">Separe por vírgulas. Até 100.000 elementos.</p>
+            <div class="row-2">
+              <label class="field">
+                <span>Tamanhos</span>
+                <input id="sizes" value="1000, 2000, 4000, 8000" required />
+              </label>
+              <label class="field">
+                <span>Semente</span>
+                <input
+                  id="seed"
+                  type="number"
+                  min="0"
+                  max="4294967295"
+                  step="1"
+                  value="42"
+                  required
+                />
+              </label>
+            </div>
 
-            <label class="label" for="seed">Semente aleatória</label>
-            <input
-              id="seed"
-              type="number"
-              min="0"
-              max="4294967295"
-              step="1"
-              value="42"
-              required
-            />
+            <details class="extra">
+              <summary>Usar arquivo .txt ou ver regras</summary>
+              <div class="extra-body">
+                <input id="txt-file" type="file" accept=".txt" />
+                <p id="file-status" class="hint">Nenhum arquivo carregado.</p>
+                <p class="hint">
+                  Máx. 100.000 elementos. Algoritmos O(n²) são pulados acima de 16.000.
+                </p>
+              </div>
+            </details>
 
             <button id="run" class="primary" type="submit">
-              Executar experimento
+              Executar agora
             </button>
           </form>
-
-          <details class="method">
-            <summary>Critérios de medição</summary>
-            <p>
-              O tempo de cópia fica fora da medição. Entradas rápidas repetem em
-              lote por no mínimo 15 ms para precisão do cronômetro.
-            </p>
-            <p>
-              Algoritmos O(n²) são pulados automaticamente para n maior que
-              16.000 elementos.
-            </p>
-          </details>
         </aside>
 
-        <section class="analysis" aria-label="Resultados do experimento">
-          <div class="metrics">
-            <div class="metric">
-              <span>TESTES CONCLUÍDOS</span>
+        <section class="content">
+          <div class="stats">
+            <div class="card stat">
+              <span>Testes feitos</span>
               <strong id="completed">0</strong>
-              <small id="total-label">Pronto para começar</small>
+              <small id="total-label">Pronto para rodar</small>
             </div>
-            <div class="metric">
-              <span>MENOR TEMPO</span>
+            <div class="card stat highlight">
+              <span>Mais rápido</span>
               <strong id="fastest">—</strong>
-              <small id="fastest-label">Aguardando medição</small>
+              <small id="fastest-label">Aguardando execução</small>
             </div>
-            <div class="metric">
-              <span>TEMPO TOTAL</span>
+            <div class="card stat">
+              <span>Tempo total</span>
               <strong id="elapsed">—</strong>
-              <small>Execução completa</small>
+              <small>Duração da bateria</small>
             </div>
           </div>
 
-          <section class="panel charts-panel">
-            <div class="panel-heading chart-heading">
-              <div>
-                <span class="section-number">02</span>
-                <h2>Curvas de crescimento</h2>
-              </div>
-              <label class="inline-label" for="type-filter">
-                Entrada
-                <select id="type-filter">
-                  <option value="random">Aleatório</option>
-                  <option value="ascending">Crescente</option>
-                  <option value="descending">Decrescente</option>
-                  <option value="nearly">Quase ordenado</option>
-                </select>
-              </label>
+          <div class="card">
+            <div class="card-head">
+              <h2>Tempo de execução</h2>
+              <select id="type-filter" aria-label="Filtrar cenário">
+                <option value="random">Aleatório</option>
+                <option value="ascending">Crescente</option>
+                <option value="descending">Decrescente</option>
+                <option value="nearly">Quase ordenado</option>
+              </select>
             </div>
-            <div class="main-chart">
+            <div class="chart-lg">
               <canvas id="time-chart"></canvas>
             </div>
-            <div class="small-charts">
+            <div class="charts-grid">
               <div>
-                <h3>Comparações × n</h3>
-                <div class="chart">
+                <h3>Comparações</h3>
+                <div class="chart-sm">
                   <canvas id="comparisons-chart"></canvas>
                 </div>
               </div>
               <div>
-                <h3>Movimentações × n</h3>
-                <div class="chart">
+                <h3>Movimentações</h3>
+                <div class="chart-sm">
                   <canvas id="movements-chart"></canvas>
                 </div>
               </div>
             </div>
-          </section>
+          </div>
 
-          <section class="panel">
-            <div class="panel-heading chart-heading">
-              <div>
-                <span class="section-number">03</span>
-                <h2>Comparação direta (Tempo em ms)</h2>
-              </div>
-              <label class="inline-label" for="size-filter">
-                Tamanho (n)
-                <select id="size-filter">
-                  <option value="1000">1000</option>
-                </select>
-              </label>
+          <div class="card">
+            <div class="card-head">
+              <h2>Comparação por tamanho</h2>
+              <select id="size-filter" aria-label="Filtrar tamanho">
+                <option value="1000">1000</option>
+              </select>
             </div>
-            <div class="bar-chart">
+            <div class="chart-md">
               <canvas id="bar-chart"></canvas>
             </div>
-          </section>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Resultados detalhados</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Algoritmo</th>
+                    <th>n</th>
+                    <th>Entrada</th>
+                    <th>Tempo (ms)</th>
+                    <th>Comparações</th>
+                    <th>Movimentações</th>
+                    <th>Situação</th>
+                  </tr>
+                </thead>
+                <tbody id="results">
+                  <tr>
+                    <td colspan="7" class="empty">
+                      Clique em "Executar agora" para gerar os dados.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </section>
       </div>
-
-      <section class="panel results-panel">
-        <div class="panel-heading">
-          <span class="section-number">04</span>
-          <h2>Tabela de resultados</h2>
-        </div>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Algoritmo</th>
-                <th>n</th>
-                <th>Entrada</th>
-                <th>Tempo (ms)</th>
-                <th>Comparações</th>
-                <th>Movimentações</th>
-                <th>Situação</th>
-              </tr>
-            </thead>
-            <tbody id="results">
-              <tr>
-                <td colspan="7" class="empty-cell">
-                  Nenhum resultado ainda. Execute o experimento acima.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
     </main>
     <script src="main.js"></script>
   </body>
 </html>
-
